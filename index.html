@@ -13,7 +13,6 @@
 <meta property="og:title" content="טורטה · פטיסרי ובית קפה, עכו">
 <meta property="og:description" content="בית קפה בסגנון מדריד בשער עכו העתיקה: ויטרינה מלאה עוגות שנאפות במקום, ארוחות בוקר ועוגות בהזמנה. כל יום 08:00–24:00.">
 <meta property="og:url" content="https://quorixsh-coder.github.io/torta-akko/">
-<link rel="canonical" href="https://quorixsh-coder.github.io/torta-akko/">
 <meta property="og:image" content="https://quorixsh-coder.github.io/torta-akko/storefront.webp">
 <meta property="og:image:alt" content="החזית של טורטה ביהושפט 22 בעכו, עם סוכך ושלט Torta">
 <meta property="og:image:width" content="963">
@@ -24,8 +23,9 @@
 <meta name="twitter:description" content="עוגות, מאפים ולחם שנאפים במקום כל יום, בשער עכו העתיקה.">
 <meta name="twitter:image" content="https://quorixsh-coder.github.io/torta-akko/storefront.webp">
 <meta name="twitter:image:alt" content="החזית של טורטה ביהושפט 22 בעכו, עם סוכך ושלט Torta">
-<!-- בעת העלאה לדומיין: להחליף og:image ו-canonical לכתובות מלאות (https://domain/...) — וואטסאפ לא מציג תמונה בנתיב יחסי -->
-<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- בעת העלאה לדומיין: להחליף og:image לכתובת מלאה (https://domain/...). במצב הדגמה אין canonical והעמוד noindex — וואטסאפ לא מציג תמונה בנתיב יחסי -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["CafeOrCoffeeShop","Bakery"],"name":"טורטה · Torta Patisserie & Cafe","image":"https://quorixsh-coder.github.io/torta-akko/storefront.webp","telephone":"+972-53-936-7814","address":{"@type":"PostalAddress","streetAddress":"יהושפט 22","addressLocality":"עכו","addressCountry":"IL"},"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJ87MpRFHIHRURgp2jUXIjTPM","servesCuisine":["קונדיטוריה","מאפים","ארוחות בוקר","פסטה","פיצה"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"23:59"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.4","reviewCount":"381","bestRating":"5"},"sameAs":["https://www.instagram.com/torta_patisserie_and_cafe/"]}
 </script>
@@ -530,7 +530,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 </style>
 
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
-<div class="demo">אתר לדוגמה שהוכן עבור טורטה. אינו האתר הרשמי של העסק עד לאישורו. הזמנות לא נשלחות.</div>
+<div class="demo" role="note">הצעת עיצוב לא רשמית שהוכנה עבור טורטה ולא אושרה על ידו. אין זה האתר הרשמי של העסק. הזמנות ופניות דרך העמוד אינן נשלחות לעסק.</div>
 
 <header class="hdr" id="hdr">
   <div class="hdr-in wrap">
@@ -818,7 +818,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
           <div class="hp" aria-hidden="true"><label>חברה<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           <p class="hint">מחיר העוגה מאושר מול טורטה בשיחה. תוספת המשלוח (₪20) לפי ביקורת של לקוח, לאימות מול העסק. אין חיוב באתר.</p>
           <label class="consent"><input type="checkbox" id="cconsent" name="consent" required> <span>אני מאשר/ת שהפרטים ישמשו לטיפול בהזמנה בלבד</span></label>
-          <button class="btn btn-ink" type="submit">שליחת הבקשה</button>
+          <p class="hint" data-demo-only>זו הדגמה: הבקשה לא נשלחת לטורטה. לבקשה אמיתית: <a class="num" href="tel:0539367814">053-936-7814</a>.</p>
+          <button class="btn btn-ink" type="submit" data-live="שליחת הבקשה">הדגמה – ההזמנה לא נשלחת לעסק</button>
           <p class="msg" id="cmsg" role="status"></p>
           <p class="legal-mini">הזמנה מחייבת רק אחרי אישור של טורטה בטלפון. ביטול או שינוי: <span class="num">053-936-7814</span>, בכפוף לחוק הגנת הצרכן. <button type="button" data-legal="lg-cancel">ביטולים</button> · <button type="button" data-legal="lg-privacy">פרטיות</button></p>
         </div>
@@ -865,10 +866,10 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
     </div>
     <div class="score rv"><b class="num">4.4</b><span>דירוג ממוצע בגוגל מתוך 5, לפי <span class="num">381</span> ביקורות</span></div>
     <div class="revs" id="revs">
-<figure class="rev rv"><blockquote><p>״שירות טוב מאוד, קפה ועוגות מצוינים, מחיר הוגן ועיצוב יפה.״</p></blockquote><figcaption>מתוך ביקורות גוגל, בתרגום חופשי</figcaption></figure>
-<figure class="rev rv"><blockquote><p>״מקום מקסים, קפה טוב ועוגת גבינה מעולה.״</p></blockquote><figcaption>מתוך ביקורות גוגל, בתרגום חופשי</figcaption></figure>
-<figure class="rev rv"><blockquote><p>״באנו עם המשפחה. טעים, ולא יקר.״</p></blockquote><figcaption>מתוך ביקורות גוגל, בתרגום חופשי</figcaption></figure>
-<figure class="rev rv"><blockquote><p>״קינוחים טעימים ושירות חם ונעים מאוד.״</p></blockquote><figcaption>מתוך ביקורות גוגל, בתרגום חופשי</figcaption></figure>
+<figure class="rev rv" data-review-source="google-maps"><blockquote><p>״שירות טוב מאוד, קפה ועוגות מצוינים, מחיר הוגן ועיצוב יפה.״</p></blockquote><figcaption>מתוך ביקורות גוגל, בתרגום חופשי</figcaption></figure>
+<figure class="rev rv" data-review-source="google-maps"><blockquote><p>״מקום מקסים, קפה טוב ועוגת גבינה מעולה.״</p></blockquote><figcaption>מתוך ביקורות גוגל, בתרגום חופשי</figcaption></figure>
+<figure class="rev rv" data-review-source="google-maps"><blockquote><p>״באנו עם המשפחה. טעים, ולא יקר.״</p></blockquote><figcaption>מתוך ביקורות גוגל, בתרגום חופשי</figcaption></figure>
+<figure class="rev rv" data-review-source="google-maps"><blockquote><p>״קינוחים טעימים ושירות חם ונעים מאוד.״</p></blockquote><figcaption>מתוך ביקורות גוגל, בתרגום חופשי</figcaption></figure>
 </div>
     <p class="rev-src">ציטוטים קצרים מביקורות אמיתיות בגוגל, ללא שמות הכותבים.</p>
     <div class="end-cta"><a class="btn btn-ink" href="#vitrina">חזרה לוויטרינה</a></div>
@@ -890,7 +891,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       <li><button type="button" data-legal="lg-a11y">הצהרת נגישות</button></li>
       <li><button type="button" data-legal="lg-images">תמונות וזכויות</button></li>
     </ul>
-    <p class="fine">אתר לדוגמה שהוכן עבור טורטה. אינו האתר הרשמי של העסק עד לאישורו. הזמנות לא נשלחות.</p>
+    <p class="fine">הצעת עיצוב לא רשמית שהוכנה עבור טורטה ולא אושרה על ידו. אין זה האתר הרשמי של העסק. הזמנות ופניות דרך העמוד אינן נשלחות לעסק.</p>
     <p class="fine">התמונות באתר הן של טורטה, מהאינסטגרם של העסק. המחירים המסומנים בשנה הם להמחשה. השמות והסימנים של טורטה שייכים לעסק.</p>
   </div>
 </footer>
@@ -958,7 +959,7 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
 
       <section id="lg-images" tabindex="-1"><h3>תמונות וזכויות</h3>
         <ul>
-          <li>כל התמונות באתר הן תמונות של טורטה עצמה, שפורסמו באינסטגרם של העסק (torta_patisserie_and_cafe@), ומשמשות באישור בעל העסק <span class="ph-own">[אישור שימוש בתמונות: לעדכון ע״י בעל העסק]</span>. חלקן נחתכו מחדש ועברו תיקון צבע אחיד. אין באתר תמונות להמחשה.</li>
+          <li>כל התמונות באתר הן תמונות של טורטה עצמה, שפורסמו באינסטגרם של העסק (torta_patisserie_and_cafe@), וטרם התקבל אישור בעל העסק לשימוש בהן <span class="ph-own">[נדרש אישור בכתב של בעל העסק]</span>. חלקן נחתכו מחדש ועברו תיקון צבע אחיד. אין באתר תמונות להמחשה.</li>
           <li>השם טורטה, הלוגו והסימנים המסחריים שייכים לעסק.</li>
           <li>גופנים: Playfair Display, Bellefair, Frank Ruhl Libre ו־Assistant מ־Google Fonts, ברישיון SIL Open Font License. העיטורים והאייקונים הם ציורי SVG פשוטים בתוך הקוד.</li>
           <li>באתר אין קישורי שותפים, פרסום ממומן או סקריפטים של צד שלישי. לא נאספים בו פרטי אשראי.</li>
@@ -982,8 +983,8 @@ html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:n
       </section>
 
       <section id="lg-biz" tabindex="-1"><h3>פרטי העסק</h3>
-        <p>טורטה, בית קפה וקונדיטוריה · יהושפט 22, עכו · סניף נוסף: שבתאי לוי 13, חיפה · טלפון <span class="num">053-936-7814</span> · ח.פ./ע.מ.: <span class="ph-own">[לעדכון ע״י בעל העסק]</span></p>
-        <p>אתר לדוגמה שהוכן עבור טורטה. אינו האתר הרשמי של העסק עד לאישורו.</p>
+        <p>טורטה, בית קפה וקונדיטוריה · יהושפט 22, עכו · סניף נוסף: שבתאי לוי 13, חיפה <span class="ph-own">[לאימות]</span> · טלפון <span class="num">053-936-7814</span> · ח.פ./ע.מ.: <span class="ph-own">[לעדכון ע״י בעל העסק]</span></p>
+        <p>הצעת עיצוב לא רשמית שהוכנה עבור טורטה ולא אושרה על ידו. אין זה האתר הרשמי של העסק. הזמנות ופניות דרך העמוד אינן נשלחות לעסק.</p>
       </section>
     </div>
   </div>
@@ -1012,6 +1013,16 @@ const $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ils=n=>"₪"+n;
 const PHONE="053-936-7814";
+/* ===== DEMO switch (protocol Mode A) =====
+   DEMO=true  -> nothing is sent to the business: submit buttons read "הדגמה – ההזמנה לא נשלחת לעסק",
+                 success screens say it is a demo and point to the business phone (053-936-7814).
+   At handover (after written approval + an approved order channel): set DEMO=false here.
+   Static demo notes carry [data-demo-only] (hidden when DEMO=false); demo buttons keep their live label in [data-live]. */
+const DEMO=true,BIZ_TEL="0539367814",BIZ_TEL_TXT="053-936-7814",DEMO_BTN="הדגמה – ההזמנה לא נשלחת לעסק";
+const DEMO_DONE_TXT="זו הדגמה בלבד. ההזמנה לא נשלחה לעסק. להזמנה אמיתית התקשרו ל-";
+function demoDone(cls,tag){const p=document.createElement(tag||"p");p.className=cls||"demo-done";p.setAttribute("data-demo-only","");p.append(DEMO_DONE_TXT);const a=document.createElement("a");a.href="tel:"+BIZ_TEL;a.dir="ltr";a.textContent=BIZ_TEL_TXT;p.append(a);return p;}
+if(!DEMO){document.querySelectorAll("[data-live]").forEach(function(b){b.textContent=b.dataset.live;});document.querySelectorAll("[data-demo-only]").forEach(function(e){e.hidden=true;e.style.display="none";});}
+
 const root=document.documentElement;
 const sysReduce=matchMedia("(prefers-reduced-motion: reduce)");
 const still=()=>sysReduce.matches||root.classList.contains("a11y-still");
@@ -1076,7 +1087,7 @@ function renderBox(){
      <div><label for="coNote">הערה</label><input id="coNote" maxlength="80" autocomplete="off" placeholder="בלי קצפת, נר אחד על העוגה..."></div>
      ${HP}
      <label class="consent"><input type="checkbox" id="coOk" required> <span>אני מאשר/ת שהפרטים ישמשו לטיפול בהזמנה בלבד</span></label>
-     <button class="btn btn-gold" type="button" id="copyOrder">העתקת ההזמנה</button>
+     ${DEMO?`<p class="hint">זו הדגמה: ההזמנה לא נשלחת לטורטה. להזמנה אמיתית התקשרו ל-<span class="num">${PHONE}</span>.</p>`:""}<button class="btn btn-gold" type="button" id="copyOrder">${DEMO?DEMO_BTN:"העתקת ההזמנה"}</button>
      <p class="hint">ואז להתקשר ולהקריא: <span class="num">${PHONE}</span>. ההזמנה מאושרת רק בטלפון.</p>
      <p class="legal-mini">ההזמנה מחייבת רק אחרי אישור בטלפון. ביטול בכפוף לחוק הגנת הצרכן: <span class="ph-own">[תנאי ביטול: לעדכון ע״י בעל העסק]</span> · <button type="button" data-legal="lg-cancel">ביטולים</button></p>
      <div id="coOut" role="status"></div>
@@ -1104,7 +1115,7 @@ $("#boxBody").addEventListener("click",e=>{
     const cb=$("#copyOrder");cb.disabled=true;setTimeout(()=>{if(cb.isConnected)cb.disabled=false;},5000);
     const modeTxt={sit:"לשבת במקום, יהושפט 22 עכו",akko:"איסוף מעכו, יהושפט 22",haifa:"איסוף מחיפה, שבתאי לוי 13"}[co.mode];
     const msg=`הזמנה לטורטה\n${cart.map(l=>{const i=byId(l.id);return `• ${l.qty}× ${i.n}${i.p!=null?" ("+ils(i.p*l.qty)+")":" (מחיר בטלפון)"}${l.note?" · "+l.note:""}`}).join("\n")}\n\n${modeTxt}${co.time?" · בשעה "+co.time:""}${co.name?"\nשם: "+co.name:""}${co.note?"\nהערה: "+co.note:""}\nסה״כ משוער: ${ils(known())}${tbd()?" + פריטים במחיר בטלפון":""}`;
-    const show=ok=>{const t=(ok?"ההזמנה הועתקה.":"סמנו והעתיקו את הטקסט:")+" בגרסת ההדגמה ההזמנה לא נשלחת לבית הקפה.";if(ok)okMark(p,t);else p.textContent=t;const pre=document.createElement("pre");pre.className="wa";pre.textContent=msg;
+    const show=ok=>{const t=(ok?"טקסט ההזמנה הועתק. ":"סמנו והעתיקו את הטקסט: ");if(ok)okMark(p,t);else p.textContent=t;if(DEMO)p.append(demoDone("x","span"));const pre=document.createElement("pre");pre.className="wa";pre.textContent=msg;
       /* the order text now lives in the message: empty the stored box and leave only the message on screen */
       cart.length=0;save();paintBadge(false);co={mode:"sit",name:"",time:"",note:"",ok:false};lastTot=null;
       const back=document.createElement("button");back.type="button";back.className="btn btn-line";back.style.marginTop="16px";back.dataset.go="#vitrina";back.textContent="חזרה לוויטרינה";
@@ -1259,10 +1270,10 @@ $("#cform").addEventListener("submit",e=>{
   if(!$("#cdate").value)return fail("נא לבחור תאריך.","#cdate");
   if(!$("#cconsent").checked)return fail("יש לסמן את תיבת האישור כדי לשלוח.","#cconsent");
   if(!cGate())return;
-  const sb=$("#cform [type=submit]");sb.disabled=true;sb.textContent="שולח...";
-  setTimeout(()=>{sb.disabled=false;sb.textContent="שליחת הבקשה";},5000);
+  const sb=$("#cform [type=submit]"),sbl=sb.textContent;sb.disabled=true;sb.textContent=DEMO?"הדגמה – לא נשלח":"שולח...";
+  setTimeout(()=>{sb.disabled=false;sb.textContent=sbl;},5000);
   m.classList.remove("err");
-  okMark(m,`הבקשה מוכנה: ${$("#cakeSum").textContent}, לתאריך ${$("#cdate").value.split("-").reverse().join(".")}, כיתוב "${clean($("#ctext").value,22)||"בלי כיתוב"}". בגרסת ההדגמה הבקשה לא נשלחת.`);
+  okMark(m,`הבקשה מוכנה: ${$("#cakeSum").textContent}, לתאריך ${$("#cdate").value.split("-").reverse().join(".")}, כיתוב "${clean($("#ctext").value,22)||"בלי כיתוב"}". `);if(DEMO)m.append(demoDone("x","span"));
 });
 paintCake();
 });
